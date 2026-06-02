@@ -80,10 +80,17 @@ export default function Experience() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 * i, duration: 0.5 }}
+                whileHover={{ y: -4 }}
                 className="relative pl-0 sm:pl-14"
               >
                 {/* Dot */}
-                <div className="hidden sm:block absolute left-[11px] top-1.5 w-4 h-4 rounded-full bg-dark-base border-2 border-primary" />
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 * i + 0.2, type: "spring", stiffness: 200 }}
+                  className="hidden sm:block absolute left-[11px] top-1.5 w-4 h-4 rounded-full bg-dark-base border-2 border-primary"
+                />
 
                 <div className="bg-dark-card border border-dark-border rounded-xl p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">

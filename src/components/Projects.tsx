@@ -5,6 +5,18 @@ import { motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
 import { projects } from "@/data/projects";
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.05 },
+  },
+};
+
+const tagVariants = {
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: { opacity: 1, scale: 1 },
+};
+
 export default function Projects() {
   return (
     <SectionWrapper id="projects" className="py-24 px-6 bg-dark-card/50">
@@ -35,8 +47,8 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 * i, duration: 0.5 }}
-              whileHover={{ y: -4 }}
-              className="bg-dark-card border border-dark-border rounded-xl p-6 flex flex-col"
+              whileHover={{ y: -6, boxShadow: "0 0 30px rgba(20, 184, 166, 0.15)" }}
+              className="bg-dark-card border border-dark-border rounded-xl p-6 flex flex-col transition-shadow duration-300"
             >
               <h3 className="text-white font-semibold text-lg mb-2">
                 {project.title}
@@ -44,26 +56,36 @@ export default function Projects() {
               <p className="text-muted text-sm leading-relaxed mb-4 flex-1">
                 {project.shortDesc}
               </p>
-              <div className="flex flex-wrap gap-2 mb-5">
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="flex flex-wrap gap-2 mb-5"
+              >
                 {project.tags.map((tag) => (
-                  <span
+                  <motion.span
                     key={tag}
+                    variants={tagVariants}
                     className="px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-xs font-medium rounded-full"
                   >
                     {tag}
-                  </span>
+                  </motion.span>
                 ))}
-              </div>
+              </motion.div>
               <Link
                 href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:text-primary-dark transition-colors"
+                className="group inline-flex items-center gap-2 text-primary text-sm font-medium hover:text-primary-dark transition-colors"
               >
                 View Project
-                <svg
+                <motion.svg
                   className="w-4 h-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  animate={{ x: 0 }}
+                  whileHover={{ x: 3 }}
+                  transition={{ type: "spring", stiffness: 300 }}
                 >
                   <path
                     strokeLinecap="round"
@@ -71,7 +93,7 @@ export default function Projects() {
                     strokeWidth={2}
                     d="M17 8l4 4m0 0l-4 4m4-4H3"
                   />
-                </svg>
+                </motion.svg>
               </Link>
             </motion.div>
           ))}
